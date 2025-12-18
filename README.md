@@ -465,12 +465,12 @@ while True:
         print("❌ Неверный выбор. Попробуйте снова.")
 ```
 
-<img src="img/1.png" alt="Скриншот 1">
-<img src="img/2.png" alt="Скриншот 2">
-<img src="img/3.png" alt="Скриншот 3">
-<img src="img/4.png" alt="Скриншот 4">
-<img src="img/5.png" alt="Скриншот 5">
-<img src="img/6.png" alt="Скриншот 6">
+<img src="img/scr1.png" alt="Скриншот 1">
+<img src="img/scr2.png" alt="Скриншот 2">
+<img src="img/scr3.png" alt="Скриншот 3">
+<img src="img/scr4.png" alt="Скриншот 4">
+<img src="img/scr5.png" alt="Скриншот 5">
+<img src="img/scr6.png" alt="Скриншот 6">
 
 
 
