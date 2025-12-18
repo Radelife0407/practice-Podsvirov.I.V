@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ремонт электроники</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 400px;
+            margin: 20px auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .header {
+            background: #333;
+            color: white;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .device {
+            background: white;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .parts-list {
+            margin: 15px 0;
+        }
+        .part {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid #eee;
+        }
+        .part:last-child {
+            border-bottom: none;
+        }
+        input[type="checkbox"] {
+            transform: scale(1.2);
+            margin-right: 10px;
+        }
+        .input-group {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+        }
+        label {
+            display: block;
+            margin: 10px 0 5px;
+            font-weight: bold;
+        }
+        input[type="number"] {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 18px;
+            cursor: pointer;
+            margin: 10px 0;
+        }
+        button:hover {
+            background: #45a049;
+        }
+        .result {
+            background: #2196F3;
+            color: white;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            font-size: 18px;
+            margin-top: 20px;
+        }
+        .device-title {
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 16px;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h2>🖥️ Ремонт электроники</h2>
+        <div>Расчёт стоимости ремонта</div>
+    </div>
+    
+    <!-- Компьютер -->
+    <div class="device">
+        <div class="device-title">💻 Компьютер</div>
+        <div class="parts-list">
+            <div class="part">
+                <label>
+                    <input type="checkbox" class="part-check" data-price="2500" data-device="computer">
+                    Блок питания
+                </label>
+                <span>2500 руб.</span>
+            </div>
+            <div class="part">
+                <label>
+                    <input type="checkbox" class="part-check" data-price="1500" data-device="computer">
+                    Оперативная память
+                </label>
+                <span>1500 руб.</span>
+            </div>
+            <div class="part">
+                <label>
+                    <input type="checkbox" class="part-check" data-price="4000" data-device="computer">
+                    Видеокарта
+                </label>
+                <span>4000 руб.</span>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Ноутбук -->
+    <div class="device">
+        <div class="device-title">💼 Ноутбук</div>
+        <div class="parts-list">
+            <div class="part">
+                <label>
+                    <input type="checkbox" class="part-check" data-price="3000" data-device="laptop">
+                    Матрица экрана
+                </label>
+                <span>3000 руб.</span>
+            </div>
+            <div class="part">
+                <label>
+                    <input type="checkbox" class="part-check" data-price="2000" data-device="laptop">
+                    Клавиатура
+                </label>
+                <span>2000 руб.</span>
+            </div>
+            <div class="part">
+                <label>
+                    <input type="checkbox" class="part-check" data-price="1800" data-device="laptop">
+                    Аккумулятор
+                </label>
+                <span>1800 руб.</span>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Домашний телефон -->
+    <div class="device">
+        <div class="device-title">📞 Телефон</div>
+        <div class="parts-list">
+            <div class="part">
+                <label>
+                    <input type="checkbox" class="part-check" data-price="800" data-device="phone">
+                    Трубка
+                </label>
+                <span>800 руб.</span>
+            </div>
+            <div class="part">
+                <label>
+                    <input type="checkbox" class="part-check" data-price="500" data-device="phone">
+                    Зарядное устройство
+                </label>
+                <span>500 руб.</span>
+            </div>
+            <div class="part">
+                <label>
+                    <input type="checkbox" class="part-check" data-price="1200" data-device="phone">
+                    База/станция
+                </label>
+                <span>1200 руб.</span>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Настройки расчёта -->
+    <div class="input-group">
+        <label>Процент за работу мастера (%)</label>
+        <input type="number" id="percent" value="25" min="0" max="100">
+        
+        <label>Минимальная стоимость работы (руб.)</label>
+        <input type="number" id="min-work" value="1000" min="0">
+    </div>
+    
+    <button onclick="calculate()">🔄 Рассчитать стоимость</button>
+    
+    <div class="result" id="result">
+        Итого к оплате: 0 руб.
+    </div>
+
+    <script>
+        function calculate() {
+            // Сумма всех выбранных деталей
+            let partsTotal = 0;
+            const checkboxes = document.querySelectorAll('.part-check:checked');
+            
+            checkboxes.forEach(checkbox => {
+                partsTotal += Number(checkbox.dataset.price);
+            });
+            
+            // Работа мастера
+            const percent = Number(document.getElementById('percent').value) || 0;
+            const minWork = Number(document.getElementById('min-work').value) || 0;
+            
+            // Рассчитываем процент от стоимости деталей
+            const workFromPercent = partsTotal * percent / 100;
+            
+            // Берем максимальное значение: либо процент, либо минимальная сумма
+            const workTotal = Math.max(workFromPercent, minWork);
+            
+            // Итоговая сумма
+            const total = partsTotal + workTotal;
+            
+            // Форматируем результат
+            const result = `
+                <strong>Итого к оплате: ${total.toFixed(2)} руб.</strong><br>
+                <small>
+                    Детали: ${partsTotal.toFixed(2)} руб.<br>
+                    Работа мастера: ${workTotal.toFixed(2)} руб.
+                </small>
+            `;
+            
+            // Показываем результат
+            document.getElementById('result').innerHTML = result;
+        }
+        
+        // Автоматический расчёт при изменении
+        document.querySelectorAll('input').forEach(input => {
+            input.addEventListener('change', calculate);
+        });
+    </script>
+</body>
+</html>
